@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Warga Kelurahan</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .section { margin-bottom: 2.5rem; }
+        h1 { color: #2c3e50; margin-bottom: 1rem; }
+        h2 { color: #34495e; margin: 1.5rem 0 1rem; }
+        
+        /* Form Style */
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; color: #34495e; }
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        textarea { resize: vertical; min-height: 100px; }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover { background-color: #2980b9; }
+        .token-input {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            color: #333;
+        }
+        
+        /* Warga List Style */
+        .warga-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .warga-card h3 { color: #2c3e50; margin-bottom: 0.5rem; }
+        .warga-card p { color: #7f8c8d; margin-bottom: 0.3rem; }
+        .loading, .error { padding: 1rem; border-radius: 4px; margin: 1rem 0; }
+        .loading { background-color: #eaf2f8; color: #3498db; }
+        .error { background-color: #fdecea; color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <h1>Aplikasi Warga Kelurahan</h1>
+        <!-- Input Token untuk Autentikasi POST -->
+        <input 
+            type="text" 
+            class="token-input" 
+            id="authToken" 
+            placeholder="Masukkan token autentikasi (untuk menambah warga)"
+        >
+    </div>
+
+    <!-- Form Pendaftaran Warga Baru -->
+    <div class="section">
+        <h2>Tambah Warga Baru</h2>
+        <form id="wargaForm">
+            <div class="form-group">
+                <label for="nik">NIK (16 digit):</label>
+                <input type="text" id="nik" required maxlength="16">
+            </div>
+            <div class="form-group">
+                <label for="nama_lengkap">Nama Lengkap:</label>
+                <input type="text" id="nama_lengkap" required>
+            </div>
+            <div class="form-group">
+                <label for="alamat">Alamat:</label>
+                <textarea id="alamat" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="no_telepon">Nomor Telepon:</label>
+                <input type="text" id="no_telepon">
+            </div>
+            <button type="submit">Simpan Warga</button>
+        </form>
+    </div>
+
+    <!-- Daftar Warga dari API -->
+    <div class="section">
+        <h2>Daftar Warga Terdaftar</h2>
+        <div id="wargaContainer">
+            <div class="loading">Memuat data warga...</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
